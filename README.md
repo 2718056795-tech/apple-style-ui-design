@@ -12,6 +12,10 @@
 - 大标题 + 分组列表 + 大数字数据卡 + 悬浮底栏，像 iOS 系统 App 一样干净克制
 - 不要蓝紫渐变、不要多色并置、不要吉祥物和拟物装饰——那是「AI 味」的来源
 
+## 按钮和配色从哪里看
+
+先看[按钮、配色与 Liquid Glass](references/button-color.md)。它用一次测速串起开始、等待、成功和失败四种状态，也列出了主按钮、选中胶囊和充电提示在浅色与深色下的对比度。实现时对照 [DESIGN.md](DESIGN.md) 的第 2.1、2.5、3.5 节，交付前用第 8 节检查。
+
 ## 仓库结构
 
 | 文件 | 用途 |
@@ -21,6 +25,7 @@
 | [tokens.json](tokens.json) | 机器可读的设计令牌，与 DESIGN.md 数值一致 |
 | [references/](references/sources.md) | 参考分支：每个来源逐个打开提炼成规则文件，原始链接只作溯源（索引见 references/sources.md） |
 | [references/apple-hig.md](references/apple-hig.md) | HIG 12 页逐页提炼：字阶、对比度、点击区、材质、底栏、列表、图表等实测数值 |
+| [references/button-color.md](references/button-color.md) | 按钮角色与交互、语义色与实际底色、液态玻璃适用范围、SwiftUI 示例来源 |
 | [references/stringers.md](references/stringers.md) | Native / Linen Cobalt 的取、改、弃与证据等级 |
 | [references/apple-design-skill.md](references/apple-design-skill.md) | 审查方法、五透镜顺序、数值来源四级标注 |
 | [references/swiftui-motion.md](references/swiftui-motion.md) | ShipSwift / Pow / open-swiftui-animations 的分类、参数与取舍 |

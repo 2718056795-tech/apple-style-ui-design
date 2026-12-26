@@ -1,6 +1,6 @@
 # DESIGN.md — Apple 风格 UI 规范
 
-面向原生 SwiftUI 工具类 App。本文件是**汇总规范**：每条规则都由参考分支提炼而来，链接只作溯源。参考分支在 `references/` 下：[apple-hig.md](references/apple-hig.md)（HIG 12 页逐页提炼）、[stringers.md](references/stringers.md)（Native/Linen Cobalt 取舍）、[apple-design-skill.md](references/apple-design-skill.md)（审查方法与数值来源分级）、[swiftui-motion.md](references/swiftui-motion.md)（三个动效库）、[other-design-systems.md](references/other-design-systems.md)（五家间距/栅格提炼）。数值来源分四级标注：**[HIG]** Apple 官方页面实测、**[计算]** 由令牌计算得出（如对比度）、**[工程]** 本仓库工程取值（Apple 未给刻度）、**[观察]** Stringers 样张视觉观察（非官方数值）。`tokens.json` 与本文保持一致。
+面向原生 SwiftUI 工具类 App。本文件是**汇总规范**：每条规则都由参考分支提炼而来，链接只作溯源。参考分支在 `references/` 下：[apple-hig.md](references/apple-hig.md)（HIG 12 页逐页提炼）、[button-color.md](references/button-color.md)（按钮、配色与材质）、[stringers.md](references/stringers.md)（Native/Linen Cobalt 取舍）、[apple-design-skill.md](references/apple-design-skill.md)（审查方法与数值来源分级）、[swiftui-motion.md](references/swiftui-motion.md)（三个动效库）、[other-design-systems.md](references/other-design-systems.md)（五家间距/栅格提炼）。数值来源分四级标注：**[HIG]** Apple 官方页面实测、**[计算]** 由令牌计算得出（如对比度）、**[工程]** 本仓库工程取值（Apple 未给刻度）、**[观察]** Stringers 样张视觉观察（非官方数值）。`tokens.json` 与本文保持一致。
 
 ## 1. 设计原则
 
@@ -15,6 +15,8 @@
 
 ### 2.1 颜色
 
+原生文字和容器优先用系统语义色。正文与说明分别用 `.primary`、`.secondary`，普通页面用 `systemBackground`，分组页面用 `systemGroupedBackground` 与 `secondarySystemGroupedBackground`。以下数值供品牌、自绘内容与 Web 映射使用 [工程]。组合示例与对比度计算见[按钮、配色与 Liquid Glass](references/button-color.md)。
+
 浅色模式（默认）：
 
 | 令牌 | 值 | 用途 |
@@ -22,15 +24,15 @@
 | `background` | `#F6F6F4` | 页面底色（雾灰白） |
 | `surface` | `#FFFFFF` | 卡片、分组列表底 |
 | `surfaceMuted` | `#ECECE9` | 次级填充、轨道、占位 |
-| `textPrimary` | `#111113` | 主文字、主数字（近黑，不要用纯黑以外的灰做主数字） |
+| `textPrimary` | `#111113` | 主文字、主数字（近黑） |
 | `textSecondary` | `#6E6E73` | 次要文字、单位、说明 |
-| `textTertiary` | `#AEAEB2` | 占位、禁用、脚注 |
+| `textTertiary` | `#AEAEB2` | 已有文字说明的辅助箭头等装饰元素。脚注用 `textSecondary` |
 | `separator` | `#E3E3DF` | 分隔线（1px，列表内左缩进对齐文字） |
 | `accent` | `#2E5AD8` | 唯一强调色：链接、选中态、主按钮、曲线 |
 | `accentSoft` | `#E4EBFC` | 强调色浅底：选中胶囊、图标底 |
 | `accentButton` | `#2E5AD8` | 主按钮填充（白字压其上对比度 5.88:1 [计算]）；与强调色文字分开取值，深色模式不随强调色提亮 |
-| `statusCharging` | `#B25E09` | 充电中等进行状态（琥珀，深色版保证对比度） |
-| `statusOK` | `#248A3D` | 正常/完成 |
+| `statusCharging` | `#B25E09` | 充电中的闪电图标 |
+| `statusOK` | `#248A3D` | 正常或完成的勾选图标 |
 | `statusDanger` | `#D70015` | 告警/删除/温度过高 |
 
 深色模式：
@@ -42,15 +44,20 @@
 | `surfaceMuted` | `#2C2C2E` | 次级填充 |
 | `textPrimary` | `#F5F5F7` | 主文字 |
 | `textSecondary` | `#98989F` | 次要文字 |
+| `textTertiary` | `#636366` | 已有文字说明的辅助箭头等装饰元素 |
 | `separator` | `#38383A` | 分隔线 |
 | `accent` | `#6E8BFF` | 强调色（深色下提亮以满足对比度） |
 | `accentSoft` | `#1E2A4A` | 强调色浅底 |
 | `accentButton` | `#2E5AD8` | 主按钮填充（保持浅色值；若用提亮的 `#6E8BFF` 垫白字，对比度只有 3.09:1，不合格 [计算]） |
+| `statusCharging` | `#E8A33D` | 充电中的闪电图标 |
+| `statusOK` | `#30D158` | 正常或完成的勾选图标 |
+| `statusDanger` | `#FF453A` | 告警、删除、温度过高 |
 
 规则：
 
-- 对比度 [HIG+计算]：全部文字 ≥ 4.5:1（比 HIG 对大字的 3:1 更严，统一执行），小字（Footnote/Caption）尽量冲 7:1；深色模式自定义色争取 7:1。实测令牌：钴蓝字压白卡 5.88:1、次要灰压雾灰底 4.69:1、琥珀压白卡 4.67:1，均达标。主数字永远用 `textPrimary`，不许用灰色大数字充当「高级感」。
-- 语义色不写死 RGB [HIG]：能用系统语义色（label、secondaryLabel、systemBackground 等）就用系统色，本表数值是系统色不可用场景（Web、图表、品牌色）的定版近似。
+- 对比度按本项目的统一标准验收 [工程]。可读文字至少 4.5:1，小字和深色模式的自定义前景尽量达到 7:1。主数字使用 `textPrimary`。浅色下钴蓝字配白卡为 5.88:1，次要文字配页面底为 4.69:1 [计算]。
+- 按用途取色 [HIG]。系统色随环境变化，通过 API 获取，分隔线色只画分隔线。静态正文避免使用链接色。选中、成功、告警等状态还要提供文字、勾选或明确图标。
+- 检查文字下方的实际底色 [计算]。浅色下琥珀字放在 `surfaceMuted` 上只有 3.94:1，绿色字放在白卡上只有 4.40:1。状态胶囊统一用 `textPrimary` 写状态，图标用状态色。透明材质需另查实际渲染结果。
 - 曲线、图表只用 `accent` 单色 + 其透明度渐变填充；禁止蓝→紫→粉多色阶。
 - 图标底色用 `accentSoft` 或 `surfaceMuted`，图标本身用 `accent` 或 `textPrimary`；禁止每个功能一个彩虹色图标底。
 
@@ -100,19 +107,21 @@
 
 - 浅色模式卡片只用一层极淡阴影：`black 4%`、模糊 12、y 偏移 2；或干脆不用阴影，靠底色差区分（`#F6F6F4` 底 + 白卡已经够了）。
 - 深色模式不用阴影，靠 `surface` 与底色的明度差分层。
-- 悬浮底栏、工具栏、悬浮按钮：Liquid Glass 材质（iOS 26+ 用系统 `.glassEffect`，低版本用 `.ultraThinMaterial`），内容从其下方滚动穿过。玻璃只用在功能层（控件），不用在内容层，不叠两层玻璃；透明玻璃压在亮内容上时垫约 35% 不透明的暗化层保证可读 [HIG]。
+- 系统底栏与工具栏保留原生材质，让内容从下方滚动。避免额外叠加玻璃、实色条或给整组图标染色。数据卡、列表、图表属于内容层，用常规背景 [HIG]。
+- 独立悬浮按钮在 iOS 26+ 使用 `.glass` 或 `.glassProminent`，仅关键操作需要突出。自定义视图按需使用 `.glassEffect()`。低版本保留系统样式或采用普通带边框按钮 [工程]。
+- 默认优先常规玻璃。只有明确选择 `clear` 且底层媒体明亮时，才考虑约 35% 不透明度的深色遮罩。已有系统暗化时避免重复叠加 [HIG]。
 
 ## 3. 组件规格
 
 ### 3.1 大标题导航
 
 - 每页顶部 Large Title，滚动时收缩为行内标题（系统默认行为，不要自绘）。
-- 右上角最多 2 个图标按钮（SF Symbols，`textPrimary` 色）；更多操作收进 `…` 菜单。
+- 右上角最多 2 个图标按钮 [工程]，优先选用 SF Symbols，保留系统自适应前景色。更多操作收进 `…` 菜单。
 
 ### 3.2 分组列表（工具页/文件页/设置页）
 
-- 白色圆角 20 容器，分组之间间距 24，分组标题用 Footnote 全大写或 13pt 次要色，左对齐页面边距。
-- 行结构：28×28 图标底（`accentSoft`）+ Headline 主文字 + 可选 Subheadline 副文字 + 右侧值/箭头（`textTertiary`）。
+- 优先系统分组列表，自绘时用 `surface` 圆角 20 容器。分组之间间距 24，分组标题用 Footnote 次要色，左对齐页面边距。
+- 行结构为 28×28 图标底（`accentSoft`）、Headline 主文字、可选 Subheadline 副文字与右侧值。右侧读数用 `textSecondary`，辅助箭头可用 `textTertiary`。
 - 分隔线左缩进到文字起始处（图标宽 28 + 间距 12 = 40 起），不通栏。
 - 整行可点，点击区高度 ≥ 44。
 
@@ -125,15 +134,20 @@
 
 ### 3.4 悬浮底栏
 
-- 系统 TabView 优先；自绘时用胶囊形 Liquid Glass，距底 12、左右边距 20，图标 + 10pt 标签，选中态 `accent`、未选中 `textSecondary`。
+- 优先使用系统 `TabView` 的原生字号、材质和未选中外观。必须自绘时用胶囊形容器，距底 12、左右边距 20，图标配 Caption 标签，选中态用 `accent` 和填充图标，未选中态前景需随底色适配。
 - Tab 数量 3–5 个，图标用 SF Symbols 的填充/线框对表示选中/未选中。
 
 ### 3.5 按钮与胶囊
 
-- 主按钮：`accentButton` 底、白字、圆角 12、高 50、全宽或胶囊形；一屏突出按钮 1–2 个 [HIG]，主按钮只许一个。按钮填充色与强调色文字分开取值（深色模式尤其），白字对比度必须 ≥ 4.5:1 [计算]。
-- 次按钮：`surfaceMuted` 底、`textPrimary` 字。
-- 筛选胶囊：未选中 `surface` 底 + `separator` 描边；选中 `accentSoft` 底 + `accent` 字。
-- 破坏性操作：`statusDanger` 文字，放在菜单或列表底部，执行前二次确认。
+同组按钮保持同高，靠样式和填充表达主次。Apple 建议每个视图突出 1–2 个按钮 [HIG]。本项目每屏最多一个钴蓝主操作，只读页面可不设主按钮 [工程]。
+
+- **主操作**。用「开始测速」「保存订阅」等动词短语。内容区优先 `.borderedProminent`。自绘实色按钮用 `accentButton` 底配白字，两种外观均为 5.88:1 [计算]。默认字号下最小高度 50 pt、圆角 12 pt [工程]，大字时允许增高和换行。
+- **次要与行内操作**。「预览」用 `.bordered` 或 `surfaceMuted` 底配 `textPrimary` 字。「查看详情」可用文字链接。熟悉的动作才用纯图标，并提供朗读名称。点击区域至少 44×44 pt，图标本身可更小。
+- **筛选与切换**。优先系统选择器或开关。自绘筛选胶囊未选中时用 `surface` 和 `separator` 描边，选中时用 `accentSoft` 底、`accent` 字和勾选标记。向辅助功能暴露选中状态。
+- **取消与删除**。取消编辑用 `.cancel`。删除、清空用 `.destructive`，自绘时使用 `statusDanger` 提示后果。执行前确认范围，保留取消入口，禁止将删除设成默认主操作。
+- **反馈**。保留系统按压效果，自绘时提供清楚的按压态。禁用用 `.disabled(...)`，必要时说明原因。耗时任务在原位显示 `ProgressView` 和动作进度，防止重复提交。失败后恢复操作并提供下一步，成功后让用户看见结果。
+
+并排放不下时改为纵排。见[测速流程和颜色组合](references/button-color.md)。
 
 ### 3.6 Sheet 与弹窗
 
@@ -187,11 +201,14 @@
 - [ ] 左右边距全 App 一致（20 或 16），左边缘只有一条对齐线
 - [ ] 间距全部落在 4/8/12/16/20/24/32 刻度上
 - [ ] 只有一个强调色，状态色只表达状态
+- [ ] 同组按钮等高、最多一个主操作，删除与取消角色正确，选中与告警都有颜色之外的提示
+- [ ] 按压有反馈，禁用有依据，连续点击只执行一次，失败后能重试或纠正
+- [ ] 浅色与深色下分别核对实际文字底色，增强对比度及降低透明度时仍可辨读
 - [ ] 主数字 `textPrimary`、等宽数字、对比度达标
 - [ ] 深色模式完整，逐页看过
 - [ ] Dynamic Type 最大档不截断、不重叠
 - [ ] 所有可点元素 ≥ 44×44，整行可点
-- [ ] 底栏/工具栏为 Liquid Glass 或系统组件，内容可从下方滚动
+- [ ] 底栏和工具栏无重复玻璃层，滚过明暗内容时仍可读，内容卡片使用常规背景
 - [ ] 空状态、加载、数据不可用三态齐全且无假数据
 - [ ] 动效为弹簧参数，减弱动态效果时降级
 - [ ] 手机宽度逐页点过详情入口，长标题/两位数不挤压换行
@@ -205,7 +222,8 @@
 
 | 本规范的规则 | 来源分支 | 证据等级 |
 | --- | --- | --- |
-| 字号/行高阶梯、Dynamic Type、对比度下限、44pt 点击区、玻璃暗化层 35%、突出按钮 1–2 个 | references/apple-hig.md | [HIG] 官方页面实测 |
+| 字号/行高阶梯、Dynamic Type、对比度下限、44pt 点击区、明亮媒体上 clear 玻璃的可选暗化层约 35%、突出按钮 1–2 个 | references/apple-hig.md | [HIG] 官方页面实测 |
+| 按钮层级与反馈、语义色、玻璃样式选择、实色色对复核 | [button-color.md](references/button-color.md) | [HIG] 平台规则、[工程] 样式选择、[计算] 对比度 |
 | 雾灰白底、大数字曲线卡、分组列表、悬浮底栏骨架 | references/stringers.md（Native） | [观察] 样张视觉观察 |
 | 钴蓝 `#2E5AD8` 唯一强调色、分组列表气质 | references/stringers.md（Linen Cobalt） | 色板首色实查，其余 [观察] |
 | 数值来源四级标注、按钮填充与强调色分开取值、五透镜审查顺序 | references/apple-design-skill.md | 方法借鉴，数值经 [计算] 复核 |

@@ -5,7 +5,15 @@ description: 按 Apple HIG 平台规则与 Native/Linen Cobalt 风格基线，�
 
 # Apple Style UI Design
 
-先读同目录的 `DESIGN.md` 全文，它是汇总规格；需要查某条规则的出处时再读 `references/` 下对应参考分支（apple-hig / stringers / apple-design-skill / swiftui-motion / other-design-systems）。本文件只规定工作流。数值以 DESIGN.md 与 `tokens.json` 为准，不要凭记忆另编一套；引用数值时带来源等级（[HIG]/[计算]/[工程]/[观察]，见 DESIGN.md 开头），无规范覆盖处明说是自己的判断。
+先读同目录的 `DESIGN.md` 全文，它是汇总规格；需要查某条规则的出处时再读 `references/` 下对应参考分支（apple-hig / button-color / stringers / apple-design-skill / swiftui-motion / other-design-systems）。本文件只规定工作流。数值以 DESIGN.md 与 `tokens.json` 为准，不要凭记忆另编一套；引用数值时带来源等级（[HIG]/[计算]/[工程]/[观察]，见 DESIGN.md 开头），无规范覆盖处明说是自己的判断。
+
+## 涉及按钮、颜色或材质时
+
+新建和审查都先对照 [按钮、配色与 Liquid Glass](references/button-color.md) 及 DESIGN.md 第 2.1、2.5、3.5 节。
+
+1. 指出本页的主操作，没有提交任务时可以留空。说明次操作、取消和删除各自的角色，检查点击区域、图标朗读名称、按压、禁用、执行中、成功和失败。重复点击不得重复提交。
+2. 明确文字与实际底色分别使用哪个系统语义色或项目令牌。区分链接色 `accent` 与白字主按钮底色 `accentButton`。实色按浅色、深色分别计算，透明材质与系统控件检查实际渲染。确认选中、警告和成功都能通过文字或形状识别。
+3. 区分系统工具栏、独立悬浮按钮和内容卡片。检查是否重复加玻璃、是否适配目标系统版本。在增强对比度和降低透明度下复核。报告中分开记录计算结果、实机观察和未验证项。
 
 ## 新建页面时
 
@@ -29,7 +37,7 @@ description: 按 Apple HIG 平台规则与 Native/Linen Cobalt 风格基线，�
 
 - 一个强调色；状态色只表达状态。
 - 间距只用 4/8/12/16/20/24/32；页面边距 20（密集列表 16）。
-- 主数字近黑、等宽数字；正文对比度 ≥ 4.5:1。
+- 主数字使用 `textPrimary` 和等宽数字，浅色近黑、深色近白。可读文字对比度 ≥ 4.5:1。
 - 可点元素 ≥ 44×44；整行可点。
 - 动效只用弹簧参数（DESIGN.md 第 5 节），不用线性缓动。
 - 不复制 Apple HIG 原文、不复制 Stringers 样张与第三方组件代码；需要组件时引用来源并核对许可证（见 `references/sources.md`）。

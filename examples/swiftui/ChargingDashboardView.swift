@@ -38,12 +38,17 @@ struct ChargingDashboardView: View {
     private var heroCard: some View {
         VStack(alignment: .leading, spacing: AppSpacing.m) {
             HStack {
-                Label("充电中", systemImage: "bolt.fill")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(AppColor.statusCharging)
-                    .padding(.horizontal, AppSpacing.m)
-                    .padding(.vertical, AppSpacing.s)
-                    .background(AppColor.surfaceMuted, in: Capsule())
+                Label {
+                    Text("充电中")
+                        .foregroundStyle(AppColor.textPrimary)
+                } icon: {
+                    Image(systemName: "bolt.fill")
+                        .foregroundStyle(AppColor.statusCharging)
+                }
+                .font(.footnote.weight(.semibold))
+                .padding(.horizontal, AppSpacing.m)
+                .padding(.vertical, AppSpacing.s)
+                .background(AppColor.surfaceMuted, in: Capsule())
                 Spacer()
                 Text("82%")
                     .font(.headline)
