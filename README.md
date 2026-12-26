@@ -2,7 +2,7 @@
 
 一套面向原生 SwiftUI 工具类 App 的 Apple 风格 UI 设计规范：把 Apple Human Interface Guidelines（HIG）的平台规则、Stringers 风格库里筛选出的版式方向、以及 SwiftUI 动效组件生态，结合成一份可以直接交给 AI 编程工具或设计师执行的规格。
 
-> 本项目是独立的个人设计项目，受 Apple 设计语言启发，与 Apple Inc. 无关，未获其背书。规范正文为原创归纳，不收录 HIG 原文；引用来源见 [references/sources.md](references/sources.md)。
+> 本项目是独立的个人设计项目，受 Apple 设计语言启发，与 Apple Inc. 无关，未获其背书。规范正文为逐个打开来源链接后提炼的原创归纳，不收录 HIG 原文；每个来源的提炼文件在 [references/](references/sources.md)，DESIGN.md 附录 A 有逐条溯源表。
 
 ## 设计方向一句话
 
@@ -19,7 +19,12 @@
 | [DESIGN.md](DESIGN.md) | 主规范：设计令牌（颜色/字号/间距/圆角）、组件规格、页面骨架、动效、无障碍、验收清单 |
 | [SKILL.md](SKILL.md) | 给 AI 编程工具的 Skill：按本规范新建或审查 SwiftUI 界面的工作流 |
 | [tokens.json](tokens.json) | 机器可读的设计令牌，与 DESIGN.md 数值一致 |
-| [references/sources.md](references/sources.md) | 来源与取舍：HIG、apple-design-skill、Stringers、动效库、其他五家设计系统的定位 |
+| [references/](references/sources.md) | 参考分支：每个来源逐个打开提炼成规则文件，原始链接只作溯源（索引见 references/sources.md） |
+| [references/apple-hig.md](references/apple-hig.md) | HIG 12 页逐页提炼：字阶、对比度、点击区、材质、底栏、列表、图表等实测数值 |
+| [references/stringers.md](references/stringers.md) | Native / Linen Cobalt 的取、改、弃与证据等级 |
+| [references/apple-design-skill.md](references/apple-design-skill.md) | 审查方法、五透镜顺序、数值来源四级标注 |
+| [references/swiftui-motion.md](references/swiftui-motion.md) | ShipSwift / Pow / open-swiftui-animations 的分类、参数与取舍 |
+| [references/other-design-systems.md](references/other-design-systems.md) | 五家设计系统的间距/栅格/圆角数值与能借/不能借 |
 | [examples/itoolbox.md](examples/itoolbox.md) | 落地示例：充电 / 文件 / 工具三页如何套用本规范 |
 | [examples/swiftui/](examples/swiftui/) | 可运行的 SwiftUI 示例：设计令牌 + 充电数据面板 |
 

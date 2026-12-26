@@ -1,6 +1,6 @@
 # DESIGN.md — Apple 风格 UI 规范
 
-面向原生 SwiftUI 工具类 App。风格基线：Stringers「Native」版式（雾灰白底、大数字曲线卡、分组列表、悬浮底栏）+「Linen Cobalt」钴蓝强调色；平台规则以 Apple HIG 为准。本文件所有数值均为可直接落地的硬规格，`tokens.json` 与本文保持一致。
+面向原生 SwiftUI 工具类 App。本文件是**汇总规范**：每条规则都由参考分支提炼而来，链接只作溯源。参考分支在 `references/` 下：[apple-hig.md](references/apple-hig.md)（HIG 12 页逐页提炼）、[stringers.md](references/stringers.md)（Native/Linen Cobalt 取舍）、[apple-design-skill.md](references/apple-design-skill.md)（审查方法与数值来源分级）、[swiftui-motion.md](references/swiftui-motion.md)（三个动效库）、[other-design-systems.md](references/other-design-systems.md)（五家间距/栅格提炼）。数值来源分四级标注：**[HIG]** Apple 官方页面实测、**[计算]** 由令牌计算得出（如对比度）、**[工程]** 本仓库工程取值（Apple 未给刻度）、**[观察]** Stringers 样张视觉观察（非官方数值）。`tokens.json` 与本文保持一致。
 
 ## 1. 设计原则
 
@@ -28,6 +28,7 @@
 | `separator` | `#E3E3DF` | 分隔线（1px，列表内左缩进对齐文字） |
 | `accent` | `#2E5AD8` | 唯一强调色：链接、选中态、主按钮、曲线 |
 | `accentSoft` | `#E4EBFC` | 强调色浅底：选中胶囊、图标底 |
+| `accentButton` | `#2E5AD8` | 主按钮填充（白字压其上对比度 5.88:1 [计算]）；与强调色文字分开取值，深色模式不随强调色提亮 |
 | `statusCharging` | `#B25E09` | 充电中等进行状态（琥珀，深色版保证对比度） |
 | `statusOK` | `#248A3D` | 正常/完成 |
 | `statusDanger` | `#D70015` | 告警/删除/温度过高 |
@@ -44,10 +45,12 @@
 | `separator` | `#38383A` | 分隔线 |
 | `accent` | `#6E8BFF` | 强调色（深色下提亮以满足对比度） |
 | `accentSoft` | `#1E2A4A` | 强调色浅底 |
+| `accentButton` | `#2E5AD8` | 主按钮填充（保持浅色值；若用提亮的 `#6E8BFF` 垫白字，对比度只有 3.09:1，不合格 [计算]） |
 
 规则：
 
-- 正文与背景对比度 ≥ 4.5:1，大数字 ≥ 3:1。主数字永远用 `textPrimary`，不许用灰色大数字充当「高级感」。
+- 对比度 [HIG+计算]：全部文字 ≥ 4.5:1（比 HIG 对大字的 3:1 更严，统一执行），小字（Footnote/Caption）尽量冲 7:1；深色模式自定义色争取 7:1。实测令牌：钴蓝字压白卡 5.88:1、次要灰压雾灰底 4.69:1、琥珀压白卡 4.67:1，均达标。主数字永远用 `textPrimary`，不许用灰色大数字充当「高级感」。
+- 语义色不写死 RGB [HIG]：能用系统语义色（label、secondaryLabel、systemBackground 等）就用系统色，本表数值是系统色不可用场景（Web、图表、品牌色）的定版近似。
 - 曲线、图表只用 `accent` 单色 + 其透明度渐变填充；禁止蓝→紫→粉多色阶。
 - 图标底色用 `accentSoft` 或 `surfaceMuted`，图标本身用 `accent` 或 `textPrimary`；禁止每个功能一个彩虹色图标底。
 
@@ -55,25 +58,28 @@
 
 系统字体 SF Pro（中文自动走苹方），不引入第三方字体。字号只用以下档位，禁止自创中间值：
 
-| 角色 | 字号/字重 | 用途 |
-| --- | --- | --- |
-| Large Title | 34 / Bold | 页面大标题 |
-| Title | 28 / Bold | 二级页标题、空状态标题 |
-| Title 2 | 22 / Bold | 卡片组标题 |
-| Headline | 17 / Semibold | 列表行主文字、卡片标题 |
-| Body | 17 / Regular | 正文 |
-| Subheadline | 15 / Regular | 次要说明、列表行副文字 |
-| Footnote | 13 / Regular | 脚注、时间、单位说明 |
-| Caption | 12 / Regular | 角标、图表轴标签 |
-| KPI 数字 | 44–56 / Semibold | 充电功率、电量等主数据；用等宽数字（`.monospacedDigit()`）防跳动 |
+| 角色 | 字号/行高 [HIG] | 字重 | 用途 |
+| --- | --- | --- | --- |
+| Large Title | 34/41 | Bold | 页面大标题 |
+| Title 1 | 28/34 | Bold | 二级页标题、空状态标题 |
+| Title 2 | 22/28 | Bold | 卡片组标题 |
+| Title 3 | 20/25 | Semibold | 小节标题 |
+| Headline | 17/22 | Semibold | 列表行主文字、卡片标题 |
+| Body | 17/22 | Regular | 正文（系统默认字号 17） |
+| Callout | 16/21 | Regular | 强调正文 |
+| Subheadline | 15/20 | Regular | 次要说明、列表行副文字 |
+| Footnote | 13/18 | Regular | 脚注、时间、单位说明 |
+| Caption 1 | 12/16 | Regular | 角标、图表轴标签 |
+| Caption 2 | 11/13 | Regular | 最小字号下限，再小禁止 |
+| KPI 数字 | 44–56 [工程] | Semibold | 充电功率、电量等主数据；等宽数字（`.monospacedDigit()`）防跳动 |
 
-所有文字必须支持 Dynamic Type：用系统文本样式（`.largeTitle`、`.headline` 等）而非写死字号；KPI 数字可用 `@ScaledMetric` 缩放。
+所有文字必须支持 Dynamic Type [HIG]：用系统文本样式（`.largeTitle`、`.headline` 等）而非写死字号，支持放大至少 200%（7 标准档 + 5 无障碍档，Body 可由 14 放大到 53）；KPI 数字可用 `@ScaledMetric` 缩放。
 
 ### 2.3 间距与边距
 
 - 间距刻度只从 **4、8、12、16、20、24、32** 里取，消灭 13、15、18 这类随手数。
 - 页面左右边距 **20**；信息密集的工具列表可用 **16**。全 App 所有标题、卡片、按钮的左边缘对齐同一条竖线。
-- 组内间距 8 或 12；组间间距 24 或 32，至少是组内的两倍。
+- 组内间距 8 或 12；组间间距 24 或 32，至少是组内的两倍。间距按用途分段（借 Atlassian 的分段观念，见 other-design-systems.md）：0–8 管组件内部、12–24 管卡片与列表、32 以上管页面分区；距离即语义，越相关越近——这是五家设计系统的一致共识。
 - 卡片内边距 16；大数字卡内边距 20。
 - 列表行高：单行 52，双行 64；行内图标 28×28、圆角 7。
 
@@ -94,7 +100,7 @@
 
 - 浅色模式卡片只用一层极淡阴影：`black 4%`、模糊 12、y 偏移 2；或干脆不用阴影，靠底色差区分（`#F6F6F4` 底 + 白卡已经够了）。
 - 深色模式不用阴影，靠 `surface` 与底色的明度差分层。
-- 悬浮底栏、工具栏、悬浮按钮：Liquid Glass 材质（iOS 26+ 用系统 `.glassEffect`，低版本用 `.ultraThinMaterial`），内容从其下方滚动穿过。
+- 悬浮底栏、工具栏、悬浮按钮：Liquid Glass 材质（iOS 26+ 用系统 `.glassEffect`，低版本用 `.ultraThinMaterial`），内容从其下方滚动穿过。玻璃只用在功能层（控件），不用在内容层，不叠两层玻璃；透明玻璃压在亮内容上时垫约 35% 不透明的暗化层保证可读 [HIG]。
 
 ## 3. 组件规格
 
@@ -124,7 +130,7 @@
 
 ### 3.5 按钮与胶囊
 
-- 主按钮：`accent` 底、白字、圆角 12、高 50、全宽或胶囊形；一屏最多一个主按钮。
+- 主按钮：`accentButton` 底、白字、圆角 12、高 50、全宽或胶囊形；一屏突出按钮 1–2 个 [HIG]，主按钮只许一个。按钮填充色与强调色文字分开取值（深色模式尤其），白字对比度必须 ≥ 4.5:1 [计算]。
 - 次按钮：`surfaceMuted` 底、`textPrimary` 字。
 - 筛选胶囊：未选中 `surface` 底 + `separator` 描边；选中 `accentSoft` 底 + `accent` 字。
 - 破坏性操作：`statusDanger` 文字，放在菜单或列表底部，执行前二次确认。
@@ -154,10 +160,11 @@
 - 页面转场用系统导航转场；共享元素动画只用于卡片 → 详情一处，不滥用。
 - 状态变化（插电、充满、测速完成）给一次轻量反馈：图标变换 + 触觉反馈（`.sensoryFeedback`），不放全屏特效。
 - 尊重「减弱动态效果」设置：开启时弹簧降级为淡入淡出。
+- 实现顺序：先系统 API（Phase/Keyframe Animator、Symbol Effects、数字过渡），不够再引第三方。Pow 类特效只给离散时刻（插电、充满、测速完成），不给持续变化的数据；强度默认降一档；列表行内放粒子特效要注意防裁剪。ShipSwift 类组件只审后单文件复制并保留许可证声明，不整包依赖、不接其 MCP。细节见 references/swiftui-motion.md。
 
 ## 6. 无障碍
 
-- 所有可点元素点击区 ≥ 44×44。
+- 所有可点元素点击区默认 ≥ 44×44pt [HIG]，绝对下限 28×28（仅限空间极受限且有替代操作时）。
 - 支持 Dynamic Type 到最大档不截断、不重叠；列表行高随字号生长。
 - 深色模式与浅色模式同等完成度，不许只做浅色。
 - 颜色不是唯一信息载体：状态同时用图标或文字表达（如充电中同时有闪电图标）。
@@ -192,3 +199,20 @@
 ## 9. Web 映射（空间/网站）
 
 同一套令牌映射为 CSS 变量即可：`--bg:#F6F6F4; --surface:#FFF; --text:#111113; --text-2:#6E6E73; --accent:#2E5AD8; --radius-card:20px; --page-margin:20px`。字体用系统字体栈（`-apple-system, "PingFang SC", sans-serif`），圆角用普通 `border-radius` 近似连续圆角，吸顶栏用不透明或毛玻璃遮罩（`backdrop-filter: blur(20px)` + 半透明底），禁止吸顶透明露出下方文字。
+
+
+## 附录 A：规则溯源表
+
+| 本规范的规则 | 来源分支 | 证据等级 |
+| --- | --- | --- |
+| 字号/行高阶梯、Dynamic Type、对比度下限、44pt 点击区、玻璃暗化层 35%、突出按钮 1–2 个 | references/apple-hig.md | [HIG] 官方页面实测 |
+| 雾灰白底、大数字曲线卡、分组列表、悬浮底栏骨架 | references/stringers.md（Native） | [观察] 样张视觉观察 |
+| 钴蓝 `#2E5AD8` 唯一强调色、分组列表气质 | references/stringers.md（Linen Cobalt） | 色板首色实查，其余 [观察] |
+| 数值来源四级标注、按钮填充与强调色分开取值、五透镜审查顺序 | references/apple-design-skill.md | 方法借鉴，数值经 [计算] 复核 |
+| 间距刻度、距离即语义、间距按用途分段、卡内边距 16、字阶限档、等宽数字 | references/other-design-systems.md | 五家共识提炼 |
+| 特效只给离散时刻、系统 API 优先、单文件复制审计 | references/swiftui-motion.md | 库文档提炼 |
+| 页面边距 20、圆角 12/20/24、弹簧参数、KPI 字号 | 本仓库定版 | [工程] Apple 未给刻度，工程取值 |
+
+## 附录 B：提炼方法说明
+
+每个参考分支文件都逐个打开原始链接阅读后用自己的话归纳，只保留规则、数值与判断，不复制原文、样张与组件代码；页面上没有的数值明确标注「页面未给出」或「视觉观察」，不冒充官方规格。汇总进本文件时，冲突以 Apple HIG 为准，其次 Stringers 风格方向，五家系统只补通用观念。

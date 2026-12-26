@@ -5,7 +5,7 @@ description: 按 Apple HIG 平台规则与 Native/Linen Cobalt 风格基线，�
 
 # Apple Style UI Design
 
-先读同目录的 `DESIGN.md` 全文，它是唯一规格来源；本文件只规定工作流。数值以 DESIGN.md 与 `tokens.json` 为准，不要凭记忆另编一套。
+先读同目录的 `DESIGN.md` 全文，它是汇总规格；需要查某条规则的出处时再读 `references/` 下对应参考分支（apple-hig / stringers / apple-design-skill / swiftui-motion / other-design-systems）。本文件只规定工作流。数值以 DESIGN.md 与 `tokens.json` 为准，不要凭记忆另编一套；引用数值时带来源等级（[HIG]/[计算]/[工程]/[观察]，见 DESIGN.md 开头），无规范覆盖处明说是自己的判断。
 
 ## 新建页面时
 
@@ -23,7 +23,7 @@ description: 按 Apple HIG 平台规则与 Native/Linen Cobalt 风格基线，�
 - **依据**：违反的规则（引用 DESIGN.md 章节，如「2.1 主数字必须 textPrimary」）
 - **改法**：可直接执行的修改（给出令牌名或数值，不写「优化一下」这类空话）
 
-审查顺序：先无障碍与对比度（第 6 节），再平台惯例（系统组件、底栏、安全区），再视觉令牌（颜色/间距/圆角），最后动效。禁止清单（第 7 节）命中任何一条，单独列为必须修改。
+审查顺序（五透镜，借鉴 apple-design-skill）：无障碍与对比度 → 平台惯例（系统组件、底栏、安全区）→ 视觉令牌（颜色/间距/圆角）→ 交互与状态（加载/空/错误/破坏性操作）→ 动效与文案。禁止清单（第 7 节）命中任何一条，单独列为必须修改。报告先给总评（可交付/小修/大改/重做），再列问题清单。
 
 ## 硬约束
 

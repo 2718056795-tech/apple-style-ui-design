@@ -16,6 +16,9 @@ enum AppColor {
     /// 唯一强调色：Linen Cobalt 钴蓝，深色模式提亮以满足对比度。
     static let accent = dynamic(light: 0x2E5AD8, dark: 0x6E8BFF)
     static let accentSoft = dynamic(light: 0xE4EBFC, dark: 0x1E2A4A)
+    /// 主按钮填充：与强调色文字分开取值。深色模式保持浅色钴蓝，
+    /// 否则白字压提亮强调色对比度只有 3.09:1，不合格。
+    static let accentButton = dynamic(light: 0x2E5AD8, dark: 0x2E5AD8)
     static let statusCharging = dynamic(light: 0xB25E09, dark: 0xE8A33D)
     static let statusOK = dynamic(light: 0x248A3D, dark: 0x30D158)
     static let statusDanger = dynamic(light: 0xD70015, dark: 0xFF453A)

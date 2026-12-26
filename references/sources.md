@@ -1,69 +1,26 @@
-# 来源与取舍
+# 参考分支索引
 
-本规范由以下来源组合而成。原则：**Apple 一家定平台规则，Stringers 定风格方向，SwiftUI 生态补动效组件，其他五家设计系统只借通用间距观念。** 所有来源只引用方向与链接，不复制原文、样张或组件代码。
+本仓库的规范不是贴链接拼出来的：每个来源都逐个打开阅读、提炼成规则后，再汇总进根目录的 [DESIGN.md](../DESIGN.md)（溯源表见其附录 A）。本目录下每个文件是一个参考分支，原始链接只作溯源。
 
-## 1. Apple Human Interface Guidelines（平台规则，最高优先级）
+| 参考分支 | 来源 | 提炼了什么 | 在汇总规范中的角色 |
+| --- | --- | --- | --- |
+| [apple-hig.md](apple-hig.md) | Apple Human Interface Guidelines 12 页 | 字阶行高、对比度、点击区、材质、底栏、列表、图表、动效、无障碍、按钮、Sheet、深色模式的规则与实测数值 | 平台规则，最高优先级 |
+| [stringers.md](stringers.md) | Stringers 风格库 Native / Linen Cobalt | 版式骨架、底色与钴蓝强调色的取/改/弃，证据等级标注 | 风格方向 |
+| [apple-design-skill.md](apple-design-skill.md) | dickwu/apple-design-skill | 审查流程、五透镜顺序、报告格式、数值来源四级标注、令牌数值 | 审查方法 |
+| [swiftui-motion.md](swiftui-motion.md) | ShipSwift / Pow / open-swiftui-animations | 组件分类、API 形态、动画参数、许可证与取舍 | 动效实现参考 |
+| [other-design-systems.md](other-design-systems.md) | Material 3 / Fluent 2 / Carbon / Atlassian / Ant Design | 间距刻度、栅格、圆角、字阶的数值与能借/不能借判断 | 只借通用观念 |
 
-官方入口：<https://developer.apple.com/design/human-interface-guidelines/>
+## 原始链接（溯源用）
 
-本规范主要依据的页面（归纳为 DESIGN.md 的原则与硬约束，未复制原文）：
+- Apple HIG：<https://developer.apple.com/design/human-interface-guidelines/>
+- Stringers 风格库：<https://stringers.io/styles/>（Native：<https://stringers.io/styles/?s=native>，Linen Cobalt：<https://stringers.io/styles/?s=linen-cobalt>）
+- apple-design-skill：<https://github.com/dickwu/apple-design-skill>
+- ShipSwift：<https://github.com/signerlabs/ShipSwift>；Pow：<https://github.com/EmergeTools/Pow>；open-swiftui-animations：<https://github.com/amosgyamfi/open-swiftui-animations>
+- Material 3：<https://m3.material.io/>；Fluent 2：<https://fluent2.microsoft.design/>；Carbon：<https://carbondesignsystem.com/>；Atlassian：<https://atlassian.design/>；Ant Design：<https://ant.design/>
+- 线索帖子：[@awe0_io 的 6 个 UI/动画库](https://x.com/awe0_io/status/2135306207393132822)、[@iskunzhenbai 的 6 家设计规范](https://x.com/iskunzhenbai/status/2135316918789902608)
 
-- Layout：<https://developer.apple.com/design/human-interface-guidelines/layout>
-- Typography：<https://developer.apple.com/design/human-interface-guidelines/typography>
-- Color：<https://developer.apple.com/design/human-interface-guidelines/color>
-- Materials（含 Liquid Glass）：<https://developer.apple.com/design/human-interface-guidelines/materials>
-- Tab bars：<https://developer.apple.com/design/human-interface-guidelines/tab-bars>
-- Lists and tables：<https://developer.apple.com/design/human-interface-guidelines/lists-and-tables>
-- Charts：<https://developer.apple.com/design/human-interface-guidelines/charts>
-- Motion：<https://developer.apple.com/design/human-interface-guidelines/motion>
-- Accessibility：<https://developer.apple.com/design/human-interface-guidelines/accessibility>
-- SF Symbols：<https://developer.apple.com/design/human-interface-guidelines/sf-symbols>
+## 提炼纪律
 
-取舍理由：目标是原生 SwiftUI App，用户对 iOS 系统惯例的肌肉记忆就是最好的可用性。HIG 的安全区、动态字体、44pt 点击区、深色模式等要求全部进入验收清单。
-
-配套工具：[dickwu/apple-design-skill](https://github.com/dickwu/apple-design-skill) 把 HIG 整理成可供 AI 编程工具审查界面的 Skill（其 Skill 代码为 MIT，内含 HIG 文本版权归 Apple）。本仓库的 SKILL.md 是独立编写的精简工作流，未复制其内容；需要深度审查时可另行安装该 Skill，但注意不要把 HIG 原文再分发进公开仓库。
-
-## 2. Stringers 风格库（风格方向）
-
-入口：<https://stringers.io/styles/>
-
-从其数百套 App 界面风格中按「iOS 系统感、工具类、浅色、单强调色」筛选，选定：
-
-- **Native**（首选版式）：<https://stringers.io/styles/?s=native> — 雾灰白底、大数字曲线卡、分组列表、悬浮底栏。修正点：其主数字灰度偏低，本规范改为近黑。
-- **Linen Cobalt**（备选/强调色来源）：<https://stringers.io/styles/?s=linen-cobalt> — 暖米白底、钴蓝 `#2E5AD8`、分组列表留白。本规范取其钴蓝作唯一强调色。
-- 局部借鉴：Porcelain Deck（数据卡组织）、Redline Bracket（仪表数据条，红色只作告警）、Brushed Reel（黑色读数面板，弃拟物表盘）、Porcelain Squall（点阵回顾，数据色阶收敛为单色）。
-
-明确排除：趣味插画、大胆撞色、复古拟物、杂志排版、深色霓虹仪表、蓝紫渐变——与工具 App 的克制系统感冲突。
-
-注意：Stringers 的风格规范与样张版权归其作者，本仓库只记录风格名称、链接与配色方向，未复制其 DESIGN.md 或图片。
-
-## 3. SwiftUI 动效与组件生态（实现参考）
-
-来自 X 帖子 [@awe0_io 的 6 个 UI/动画库清单](https://x.com/awe0_io/status/2135306207393132822)，只取原生 SwiftUI 的三个：
-
-- [ShipSwift](https://github.com/signerlabs/ShipSwift)：动画组件与图表/KPI 卡，适合充电主页与网速页。注意其仓库较新且带付费版，复制单文件前先审代码并核对许可证，不建议整包依赖。
-- [Pow](https://github.com/EmergeTools/Pow)：状态变化特效，用于插电/充满/测速完成等一次性反馈，克制使用。
-- [open-swiftui-animations](https://github.com/amosgyamfi/open-swiftui-animations)：弹簧动画参考集，对应 DESIGN.md 第 5 节参数。
-
-排除 Reacticx、HeroUI Native、Voltra：均为 React Native/Expo 生态，不为动画库更换技术栈；小组件与实时活动用系统 WidgetKit / ActivityKit。
-
-## 4. 其他五家设计系统（只借观念，不进 iOS 界面）
-
-来自 X 帖子 [@iskunzhenbai 的 6 家设计规范清单](https://x.com/iskunzhenbai/status/2135316918789902608)（与 Apple HIG 并列的另外五家）：
-
-- Google Material Design：<https://m3.material.io/foundations/layout/understanding-layout>
-- Microsoft Fluent 2：<https://fluent2.microsoft.design/layout>
-- IBM Carbon：<https://carbondesignsystem.com/building-blocks/layout>
-- Atlassian Design：<https://atlassian.design/foundations/spacing>
-- Ant Design：<https://ant.design/docs/spec/layout>
-
-定位：这五家是安卓与网页的设计语言，其组件形态（FAB、Material 卡片阴影、24 栏栅格等）进入 iOS 原生 App 会破坏系统感，因此不作为界面依据。唯一借用的是跨平台通用观念——间距用 4/8 倍数刻度、分组靠留白、栅格对齐——这些已写入 DESIGN.md 2.3 节，建 Web 空间与个人网站时同样适用。
-
-## 5. 组合关系一览
-
-| 问题 | 由谁回答 |
-| --- | --- |
-| 长什么样（版式、配色方向） | Stringers Native + Linen Cobalt |
-| 符不符合 iOS 规矩（组件、安全区、无障碍） | Apple HIG |
-| 动起来什么样（弹簧、状态反馈） | ShipSwift / Pow / open-swiftui-animations 的思路 |
-| 间距为什么是这几个数 | 五家系统的通用刻度观念 + HIG 边距惯例 |
+- 逐个打开原始页面阅读后用自己的话归纳，只保留规则、数值与判断；不复制 HIG 原文、Stringers 样张与规范文本、第三方组件代码。
+- 页面上没有的数值标注「页面未给出」；样张看出的版式标注「视觉观察，非官方数值」；工程定版数值标注「工程取值」，不冒充官方规格。
+- 版权归各自作者：Apple HIG 原文归 Apple Inc.，Stringers 风格与样张归其作者，三个动效库与 apple-design-skill 的代码许可见各分支文件。
