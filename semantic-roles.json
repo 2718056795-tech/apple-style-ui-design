@@ -1,0 +1,103 @@
+{
+  "scope": "iOS / iPadOS",
+  "purpose": "为设计和评审提供语义角色清单。键名为指南示例，非 SDK 标识符或可直接导入的颜色资源。按需要选用。",
+  "appearances": [
+    "light",
+    "dark",
+    "lightIncreasedContrast",
+    "darkIncreasedContrast"
+  ],
+  "roles": {
+    "background.page": {
+      "use": "常规页面底色",
+      "uiKitExample": "systemBackground"
+    },
+    "background.grouped": {
+      "use": "分组页面底色",
+      "uiKitExample": "systemGroupedBackground"
+    },
+    "surface.group": {
+      "use": "分组内部表面",
+      "uiKitExample": "secondarySystemGroupedBackground"
+    },
+    "separator": {
+      "use": "必要的内容分隔",
+      "uiKitExample": "separator"
+    },
+    "text.primary": {
+      "use": "正文、标题和关键数值",
+      "uiKitExample": "label",
+      "swiftUIExample": ".foregroundStyle(.primary)"
+    },
+    "text.secondary": {
+      "use": "补充说明",
+      "uiKitExample": "secondaryLabel",
+      "swiftUIExample": ".foregroundStyle(.secondary)"
+    },
+    "link.text": {
+      "use": "可跳转的链接文字",
+      "uiKitExample": "link",
+      "check": "在正文中补充下划线或其他可辨识线索"
+    },
+    "action.tint": {
+      "use": "当前环境中的可交互控件强调色",
+      "check": "先检查系统 tint 与背景、内容颜色的关系"
+    },
+    "action.fill": {
+      "use": "自定义突出按钮的实色填充",
+      "pairWith": "action.onFill"
+    },
+    "action.onFill": {
+      "use": "填充按钮的文字和符号",
+      "pairWith": "action.fill"
+    },
+    "action.destructive": {
+      "use": "删除等可能造成损失的操作",
+      "check": "使用系统破坏性角色与明确后果的动词"
+    },
+    "selection": {
+      "use": "当前选择",
+      "check": "勾选、外形、文字及可访问状态"
+    },
+    "focus": {
+      "use": "键盘或辅助输入的当前位置",
+      "check": "焦点可见，区别于选中态"
+    },
+    "status.success": {
+      "use": "已经确认的成功结果",
+      "check": "完成情况与后续入口"
+    },
+    "status.warning": {
+      "use": "继续之前需要了解的影响",
+      "check": "说明后果和替代选择"
+    },
+    "status.error": {
+      "use": "执行失败或字段错误",
+      "check": "说明原因与修正方法"
+    },
+    "category": {
+      "use": "多个类别或数据系列",
+      "check": "跨视图保持映射，配合标签、纹理或线型"
+    }
+  },
+  "checkWhenApplicable": [
+    "pressed",
+    "selected",
+    "focused",
+    "disabled",
+    "loading",
+    "cancelled",
+    "partial",
+    "succeeded",
+    "failed",
+    "unknown"
+  ],
+  "verifyWith": [
+    "dynamicType",
+    "voiceOver",
+    "differentiateWithoutColor",
+    "increaseContrast",
+    "reduceTransparency",
+    "reduceMotion"
+  ]
+}
